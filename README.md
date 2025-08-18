@@ -176,15 +176,13 @@ The final phase was to test the system by simulating the two defined attack scen
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/62.jpg)
 
 * **Result:** The system worked perfectly.
-    - The CloudWatch Alarm successfully transitioned to the **"In alarm"** state.
+- The CloudWatch Alarm successfully transitioned to the **"In alarm"** state.
 
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/63.jpg)
-
-       
-    - An email notification was immediately sent via SNS.
+ 
+- An email notification was immediately sent via SNS.
 
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/64.jpg)
-    
         
 #### Test 2: Lateral Movement
 
@@ -194,22 +192,20 @@ The final phase was to test the system by simulating the two defined attack scen
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/66.jpg)
 
 * **Result:** The system detected and responded successfully.
-    - GuardDuty generated a **`Recon:EC2/Portscan`** finding.
+- GuardDuty generated a **`Recon:EC2/Portscan`** finding.
 
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/67.jpg)
 
 
-    - The EC2 instance's security group was changed to a **"Quarantine-SG"**, successfully isolating it from the network.
+- The EC2 instance's security group was changed to a **"Quarantine-SG"**, successfully isolating it from the network.
 
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/68.jpg)
 
-
-    - An EBS **snapshot** was created for forensic purposes.
+- An EBS **snapshot** was created for forensic purposes.
 
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/70.jpg)
 
-
-    - A detailed notification was sent via SNS, including the error for rate-limiting on subsequent snapshot attempts, proving the error handling worked.
+- A detailed notification was sent via SNS, including the error for rate-limiting on subsequent snapshot attempts, proving the error handling worked.
 
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/69.jpg)
 
