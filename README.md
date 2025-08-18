@@ -151,17 +151,17 @@ This phase involved connecting the detection services to an automated response e
 
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/56.jpg)
 
-    * A rule (`Catch-S3-Exfiltration-Alarm`) to capture the `ALARM` state from the specific CloudWatch Alarm.
+    - A rule (`Catch-S3-Exfiltration-Alarm`) to capture the `ALARM` state from the specific CloudWatch Alarm.
 
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/57.jpg)
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/58.jpg)
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/59.jpg)
 
-    * A rule (`Catch-Lateral-Movement-Finding`) to capture all new findings from GuardDuty.
+    - A rule (`Catch-Lateral-Movement-Finding`) to capture all new findings from GuardDuty.
 
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/60.jpg)
     
-    * Both rules were configured to trigger the same `CDR-Response-Function` Lambda function.
+    - Both rules were configured to trigger the same `CDR-Response-Function` Lambda function.
  
 
 ### Phase 4: Attack Simulation & Results
