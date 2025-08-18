@@ -2,6 +2,21 @@
 
 This project demonstrates the implementation of an automated security operations (SecOps) system on Amazon Web Services. The system is designed to detect, respond to, and notify about specific security threats in real-time, significantly reducing the Mean Time to Detect (MTTD) and Mean Time to Respond (MTTR).
 
+## 📑 Table of Contents
+
+- [Architecture Diagram](#architecture-diagram)
+- [Key Features](#key-features)
+- [Tech Stack](#tech-stack)
+- [Project Implementation Steps](#project-implementation-steps)
+  - [Phase 1: Lab Environment Setup](#phase-1-lab-environment-setup)
+  - [Phase 2: Detection Services Configuration](#phase-2-detection-services-configuration)
+  - [Phase 3: Automated Response Flow Implementation](#phase-3-automated-response-flow-implementation)
+  - [Phase 4: Attack Simulation & Results](#phase-4-attack-simulation--results)
+    - [Test 1: Data Exfiltration](#test-1-data-exfiltration)
+    - [Test 2: Lateral Movement](#test-2-lateral-movement)
+
+---
+
 ## Architecture Diagram
 
 ![Architecture Workflow](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/Architecture_Workflow.png)
