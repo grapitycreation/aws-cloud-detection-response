@@ -20,7 +20,7 @@ This project demonstrates the implementation of an automated security operations
 
 ## Architecture Diagram
 
-![Architecture Workflow](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/Architecture_Workflow.png)
+[<img src="https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/Architecture_Workflow.png" alt="Architecture Workflow" width="1000"/>](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/Architecture_Workflow.png)
 
 ## Key Features
 
