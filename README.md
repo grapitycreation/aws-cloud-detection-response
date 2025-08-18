@@ -14,7 +14,7 @@ This project demonstrates the implementation of an automated security operations
   - [Phase 4: Attack Simulation & Results](#phase-4-attack-simulation--results)
     - [Test 1: Data Exfiltration](#test-1-data-exfiltration)
     - [Test 2: Lateral Movement](#test-2-lateral-movement)
-- [Conclusion & Key Takeaways](#conclusion-&-key-takeaways)
+- [Conclusion & Key Takeaways](#conclusion--key-takeaways)
 
 ---
 
