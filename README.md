@@ -1,2 +1,210 @@
-# aws-cloud-detection-response
-An automated threat detection and incident response system on AWS using GuardDuty, Lambda, and EventBridge.
+# Automated Cloud Detection and Response System on AWS
+
+This project demonstrates the implementation of an automated security operations (SecOps) system on Amazon Web Services. The system is designed to detect, respond to, and notify about specific security threats in real-time, significantly reducing the Mean Time to Detect (MTTD) and Mean Time to Respond (MTTR).
+
+## Architecture Diagram
+
+![Architecture Workflow](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/Architecture_Workflow.png)
+
+## Key Features
+
+- **Automated Threat Detection:** Utilizes native AWS services like GuardDuty and CloudWatch to detect malicious activities and policy violations.
+- **Real-time Automated Response:** Employs AWS Lambda and EventBridge to execute predefined response playbooks, such as isolating compromised resources and gathering forensic evidence.
+- **Data-Centric Security Monitoring:** Actively monitors sensitive data stored in S3 for signs of exfiltration.
+- **Behavioral Analysis:** Detects post-compromise activities like internal network reconnaissance (Lateral Movement).
+- **Serverless & Scalable:** Built on a serverless architecture, ensuring high availability and cost-efficiency.
+
+## Tech Stack
+
+- **Threat Detection:** Amazon GuardDuty, AWS CloudTrail, Amazon CloudWatch Alarms
+- **Automated Response & Processing:** AWS Lambda (Python), AWS EventBridge
+- **Infrastructure:** Amazon EC2, Amazon S3, Amazon RDS, Amazon VPC
+- **Notifications:** Amazon SNS (Simple Notification Service)
+- **Identity & Access Management:** AWS IAM
+
+## Project Implementation Steps
+
+This project was built from the ground up on AWS. The following sections outline the key phases of implementation, from building the foundational infrastructure to testing the final automated response system.
+
+### Phase 1: Lab Environment Setup
+
+The first phase involved creating a realistic, isolated cloud environment in the `ap-southeast-1` (Singapore) region to serve as the attack surface.
+* **VPC and Networking:** A Virtual Private Cloud (VPC) was created with one public and one private subnet. This provides a secure and isolated network foundation for all other resources.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/1.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/3.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/4.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/5.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/6.jpg)
+    
+
+* **EC2 Instance:** A `t3.micro` EC2 instance was launched into the public subnet to act as the initial point of compromise for attack simulations.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/7.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/8.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/9.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/10.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/11.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/12.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/13.jpg)
+    
+* **S3 Bucket:** A private S3 bucket was created to store simulated sensitive files (`customer-list.txt`, `financial-report-q3.txt`, etc.), serving as the target for the data exfiltration scenario. Public access was completely blocked.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/14.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/15.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/16.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/17.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/18.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/19.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/20.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/21.jpg)
+    
+
+* **RDS Database:** A `db.t3.micro` MySQL RDS instance was deployed into the private subnet with public access disabled. This serves as a high-value internal target for the lateral movement scenario.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/22.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/23.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/24.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/25.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/26.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/27.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/28.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/29.jpg)
+    
+
+* **IAM Role:** An IAM Role (`EC2-S3-Access-Role`) was created and attached to the EC2 instance, granting it read-only permissions to the S3 bucket. This is a crucial step to enable the data exfiltration simulation.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/30.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/31.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/32.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/33.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/34.jpg)
+    
+
+### Phase 2: Detection Services Configuration
+With the environment in place, the next step was to deploy the security "sensors" to monitor for malicious activity.
+
+* **AWS CloudTrail:** A trail (`CDR-S3-Monitoring-Trail`) was configured to specifically log S3 Data Events (Read actions like `GetObject`). Logs are delivered to a dedicated S3 bucket and CloudWatch Logs for analysis.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/35.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/36.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/37.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/38.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/39.jpg)
+    
+
+* **Amazon CloudWatch:** A Metric Filter was created to parse the CloudTrail logs and count `GetObject` events. An Alarm (`S3DataExfiltrationDetected`) was then configured to trigger if more than 2 `GetObject` events occurred within a 5-minute window.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/40.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/41.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/42.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/43.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/44.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/45.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/46.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/47.jpg)
+    
+
+* **Amazon GuardDuty:** GuardDuty was enabled for the region. This service acts as an intelligent threat detection system, automatically analyzing VPC Flow Logs and CloudTrail events to identify threats like port scanning.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/48.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/49.jpg)
+  
+
+### Phase 3: Automated Response Flow Implementation
+This phase involved connecting the detection services to an automated response engine.
+
+* **AWS Lambda:** A Python-based Lambda function (`CDR-Response-Function`) was created to act as the central "brain" of the system. The code contains the logic to handle different threats and execute specific containment actions.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/50.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/51.jpg)
+    
+
+* **Lambda Permissions:** The Lambda function's execution role was granted the necessary permissions (`AmazonEC2FullAccess`, `AmazonSNSFullAccess`) to manage EC2 instances and send notifications.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/52.jpg)
+
+* **Amazon SNS:** Send nofitication through email
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/53.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/54.jpg)
+
+* **AWS EventBridge:** Two rules were created to act as the "nervous system":
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/56.jpg)
+
+    * A rule (`Catch-S3-Exfiltration-Alarm`) to capture the `ALARM` state from the specific CloudWatch Alarm.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/57.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/58.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/59.jpg)
+
+    * A rule (`Catch-Lateral-Movement-Finding`) to capture all new findings from GuardDuty.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/60.jpg)
+    
+    * Both rules were configured to trigger the same `CDR-Response-Function` Lambda function.
+ 
+
+### Phase 4: Attack Simulation & Results
+
+The final phase was to test the system by simulating the two defined attack scenarios.
+
+#### Test 1: Data Exfiltration
+
+* **Attack:** Executed `aws s3 cp` commands from the compromised EC2 instance to download 3 files from the sensitive S3 bucket.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/61.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/62.jpg)
+
+* **Result:** The system worked perfectly.
+    * The CloudWatch Alarm successfully transitioned to the **"In alarm"** state.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/63.jpg)
+
+       
+    * An email notification was immediately sent via SNS.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/64.jpg)
+    
+        
+#### Test 2: Lateral Movement
+
+* **Attack:** Executed an `nmap -Pn` port scan from the compromised EC2 instance against the internal RDS database endpoint.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/65.jpg)
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/66.jpg)
+
+* **Result:** The system detected and responded successfully.
+    * GuardDuty generated a **`Recon:EC2/Portscan`** finding.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/67.jpg)
+
+
+    * The EC2 instance's security group was changed to a **"Quarantine-SG"**, successfully isolating it from the network.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/68.jpg)
+
+
+    * An EBS **snapshot** was created for forensic purposes.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/70.jpg)
+
+
+    * A detailed notification was sent via SNS, including the error for rate-limiting on subsequent snapshot attempts, proving the error handling worked.
+
+![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/69.jpg)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
