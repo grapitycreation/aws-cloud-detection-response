@@ -135,7 +135,7 @@ This phase involved connecting the detection services to an automated response e
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/50.jpg)
 ![image](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/images/51.jpg)
 
-![Lambda_function](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/Playbooks/lambda_function.py)
+👉 **Source code:** [`Playbooks/lambda_function.py`](https://github.com/grapitycreation/aws-cloud-detection-response/blob/main/Playbooks/lambda_function.py)
     
 
 * **Lambda Permissions:** The Lambda function's execution role was granted the necessary permissions (`AmazonEC2FullAccess`, `AmazonSNSFullAccess`) to manage EC2 instances and send notifications.
